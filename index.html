@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Veil — Free one-click VPN for Windows</title>
-  <meta name="description" content="Veil is a free VPN for Windows. One click connects you through Cloudflare's global network: no account, no setup. Full Tunnel for games, DNS leak protection, and your own private server if you want one.">
+  <meta name="description" content="Veil is a free VPN for Windows. One click connects you through Cloudflare's global network: no account, no setup. Full Tunnel with a kill switch for games and every app, and your own private server if you want one.">
   <meta name="theme-color" content="#06070b">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Veil — Free one-click VPN for Windows">
-  <meta property="og:description" content="One click. No account. Encrypted through Cloudflare's global network, with Full Tunnel for games and DNS leak protection.">
+  <meta property="og:description" content="One click. No account. Encrypted through Cloudflare's global network, with Full Tunnel and a kill switch for games and every app.">
   <meta property="og:image" content="https://froodyofficial-maker.github.io/Veil/assets/img/og.jpg">
   <link rel="canonical" href="https://froodyofficial-maker.github.io/Veil/">
   <meta name="twitter:card" content="summary_large_image">
@@ -81,9 +81,9 @@
     <div class="gridlines" aria-hidden="true"></div>
     <div class="wrap hero-grid">
       <div class="hero-copy">
-        <span class="pill rv"><b>NEW</b><span>Version <span data-ver>1.7.0</span> · activates each PC on its own</span></span>
+        <span class="pill rv"><b>NEW</b><span>Version <span data-ver>1.8.0</span> · Full Tunnel kill switch</span></span>
         <h1 class="rv" style="--i:1"><span class="ln">Private internet.</span><span class="ln grad-text">One click away.</span></h1>
-        <p class="lede rv" style="--i:2">Veil is a <b>free VPN for Windows</b>. Press one button and your connection is encrypted through Cloudflare's global network. No account, no setup, no servers to pick.</p>
+        <p class="lede rv" style="--i:2">Veil is a <b>free VPN for Windows</b>. Press one button and your browsing is encrypted through Cloudflare's global network; switch on Full Tunnel to cover every app. No account, no setup, no servers to pick.</p>
         <div class="hero-cta rv" style="--i:3">
           <a class="btn lg primary magnetic" id="hero-dl" href="https://github.com/froodyofficial-maker/Veil/raw/downloads/Veil.exe" data-dl>
             <svg class="dl-arrow"><use href="#i-windows"/></svg>
@@ -122,8 +122,8 @@
 
   <div class="strip" aria-hidden="true">
     <div class="marquee">
-      <span>Cloudflare WARP</span><span>MASQUE over HTTP/3</span><span>QUIC</span><span>TLS 1.3</span><span>HTTP/2 fallback</span><span>Full Tunnel · Games &amp; UDP</span><span>DNS leak protection</span><span>Windows Filtering Platform</span><span>Wintun</span><span>VLESS + REALITY</span><span>Native ARM64</span>
-      <span>Cloudflare WARP</span><span>MASQUE over HTTP/3</span><span>QUIC</span><span>TLS 1.3</span><span>HTTP/2 fallback</span><span>Full Tunnel · Games &amp; UDP</span><span>DNS leak protection</span><span>Windows Filtering Platform</span><span>Wintun</span><span>VLESS + REALITY</span><span>Native ARM64</span>
+      <span>Cloudflare WARP</span><span>MASQUE over HTTP/3</span><span>QUIC</span><span>TLS 1.3</span><span>HTTP/2 fallback</span><span>Full Tunnel · Games &amp; UDP</span><span>Kill switch</span><span>No DNS or IPv6 leaks</span><span>Windows Filtering Platform</span><span>Wintun</span><span>VLESS + REALITY</span><span>Native ARM64</span>
+      <span>Cloudflare WARP</span><span>MASQUE over HTTP/3</span><span>QUIC</span><span>TLS 1.3</span><span>HTTP/2 fallback</span><span>Full Tunnel · Games &amp; UDP</span><span>Kill switch</span><span>No DNS or IPv6 leaks</span><span>Windows Filtering Platform</span><span>Wintun</span><span>VLESS + REALITY</span><span>Native ARM64</span>
     </div>
   </div>
 
@@ -197,10 +197,10 @@
         <article class="card b-2 rv" style="--i:1">
           <span class="icon-chip g"><svg><use href="#i-game"/></svg></span>
           <h3>Full Tunnel <span class="tag">Games · UDP</span></h3>
-          <p>Route the whole PC through Veil: every app, TCP and UDP, including games, voice chat and DNS. Your printer and local network stay reachable.</p>
+          <p>Route the whole PC through Veil: every app, TCP and UDP, including games, voice chat and DNS. A kill switch blocks anything that tries to leave outside the tunnel; your printer and local network stay reachable.</p>
           <div class="modes">
-            <div class="mode"><b><svg><use href="#i-globe"/></svg>System proxy</b><p>Browsers and most apps. No admin rights.</p></div>
-            <div class="mode full"><b><svg><use href="#i-shield"/></svg>Full Tunnel</b><p>Everything, via a virtual adapter.</p></div>
+            <div class="mode"><b><svg><use href="#i-globe"/></svg>System proxy</b><p>Browsers and proxy-aware apps. No admin rights.</p></div>
+            <div class="mode full"><b><svg><use href="#i-shield"/></svg>Full Tunnel</b><p>Every app, with a kill switch.</p></div>
           </div>
         </article>
         <article class="card b-2 rv">
@@ -282,21 +282,28 @@
         <p class="rv" style="--i:2">A VPN is only as good as its edge cases. Here is exactly what Veil does to protect you, without vague marketing claims.</p>
       </div>
       <div class="sec-grid">
-        <div class="card rv"><span class="icon-chip"><svg><use href="#i-lock"/></svg></span><h3>Modern encryption</h3><p>Traffic is carried over MASQUE, an IETF standard for tunnelling, inside TLS 1.3 over QUIC (or HTTP/2) to Cloudflare's edge.</p></div>
-        <div class="card rv" style="--i:1"><span class="icon-chip g"><svg><use href="#i-dns"/></svg></span><h3>DNS leak protection</h3><p>In Full Tunnel, Windows Filtering Platform rules block DNS on every adapter except Veil's, so lookups can't slip out to your router or ISP. If the rules can't be added, Full Tunnel won't start.</p></div>
-        <div class="card rv" style="--i:2"><span class="icon-chip"><svg><use href="#i-key"/></svg></span><h3>Pinned server key</h3><p>Every connection checks that the endpoint proves the exact key from your PC's registration. Anything else is refused on both transports.</p></div>
-        <div class="card rv"><span class="icon-chip"><svg><use href="#i-home"/></svg></span><h3>One identity per PC</h3><p>Each PC creates its own key pair on first launch. It's stored only in your Windows profile and never in the download, so no two PCs ever share credentials.</p></div>
-        <div class="card rv" style="--i:1"><span class="icon-chip"><svg><use href="#i-shield"/></svg></span><h3>Hardened driver loading</h3><p>The Wintun adapter DLL (signed by WireGuard LLC) is embedded in Veil and loaded only from a folder that just SYSTEM and Administrators can write to, which blocks DLL planting.</p></div>
-        <div class="card rv" style="--i:2"><span class="icon-chip"><svg><use href="#i-undo"/></svg></span><h3>Your settings, put back</h3><p>Veil saves your proxy settings before changing them and restores them when you disconnect or quit, and on the next start after a crash or power cut. Firewall rules are removed by Windows automatically if Veil exits.</p></div>
-        <div class="card rv"><span class="icon-chip"><svg><use href="#i-lock"/></svg></span><h3>Secrets stay secret</h3><p>Server links are encrypted with Windows DPAPI, readable only by your account. SSH passwords live in memory only and are never written to disk.</p></div>
-        <div class="card rv" style="--i:1"><span class="icon-chip"><svg><use href="#i-eye"/></svg></span><h3>Local proxy, local only</h3><p>The built-in proxy listens on 127.0.0.1, so other devices on your network can't use it. Instant mode needs no driver and no admin rights.</p></div>
+        <div class="card rv"><span class="icon-chip"><svg><use href="#i-lock"/></svg></span><h3>Modern encryption</h3><p>Traffic is carried over MASQUE, an IETF standard for tunnelling, inside TLS 1.3 over QUIC (or HTTP/2) to Cloudflare's edge. Your own server uses VLESS + REALITY over TLS 1.3.</p></div>
+        <div class="card rv" style="--i:1"><span class="icon-chip g"><svg><use href="#i-shield"/></svg></span><h3>Full Tunnel kill switch</h3><p>In Full Tunnel, Windows Filtering Platform rules block everything outside the tunnel. If it drops, traffic stays blocked instead of falling back to your normal connection. Your local network stays reachable, and if the rules can't be added, Full Tunnel won't start.</p></div>
+        <div class="card rv" style="--i:2"><span class="icon-chip g"><svg><use href="#i-dns"/></svg></span><h3>No DNS or IPv6 leaks</h3><p>In Full Tunnel, DNS can only go through the tunnel, never to your router or ISP. IPv6 is routed through the tunnel when available, and blocked otherwise, so it can't slip past on dual-stack networks.</p></div>
+        <div class="card rv"><span class="icon-chip"><svg><use href="#i-key"/></svg></span><h3>Pinned server key</h3><p>Every connection checks that the endpoint proves the exact key from your PC's registration. Anything else is refused on both transports.</p></div>
+        <div class="card rv" style="--i:1"><span class="icon-chip"><svg><use href="#i-home"/></svg></span><h3>Your keys stay on your PC</h3><p>Each PC creates its own identity on first launch, stored only in your Windows profile, never in the download. Server links are encrypted with Windows DPAPI; SSH passwords are never written to disk.</p></div>
+        <div class="card rv" style="--i:2"><span class="icon-chip"><svg><use href="#i-chip"/></svg></span><h3>Hardened driver loading</h3><p>The Wintun adapter DLL (signed by WireGuard LLC) is embedded in Veil and loaded only from a folder that just SYSTEM and Administrators can write to, which blocks DLL planting.</p></div>
+        <div class="card rv"><span class="icon-chip"><svg><use href="#i-eye"/></svg></span><h3>Status checks stay inside</h3><p>Veil's latency and exit-IP checks can only travel through the active tunnel. If the tunnel isn't up, they're skipped, never sent over your normal connection.</p></div>
+        <div class="card rv" style="--i:1"><span class="icon-chip"><svg><use href="#i-undo"/></svg></span><h3>Leaves no trace</h3><p>Proxy settings are restored on disconnect, quit, or the next start after a crash. Kill-switch rules are removed by Windows itself whenever Veil exits. The local proxy listens on 127.0.0.1 only.</p></div>
         <div class="card rv" style="--i:2"><span class="icon-chip"><svg><use href="#i-check"/></svg></span><h3>Clean, checked releases</h3><p>Releases are built from an allowlist and scanned for configs, keys and tokens before they're published. Every file has a SHA-256 checksum you can verify.</p></div>
       </div>
       <div class="card honest rv">
         <span class="icon-chip"><svg><use href="#i-globe"/></svg></span>
         <div>
           <h3>What a VPN can and can't do</h3>
-          <p>Veil hides your IP address from websites and encrypts everything between your PC and Cloudflare, so your Wi-Fi, school, office or ISP can't see what you're doing. Like any VPN provider, Cloudflare carries your traffic once it leaves the tunnel; see <a href="https://www.cloudflare.com/application/privacypolicy/" rel="noopener">Cloudflare's WARP privacy policy</a>. If you'd rather trust no one but yourself, use your own server. Veil has no account, no ads and no analytics of its own.</p>
+          <p>Veil hides your IP address from websites and encrypts what it carries, so the Wi-Fi you're on and your ISP can't read it. What it carries, and what the network can still see, depends on two choices:</p>
+          <div class="honest-grid">
+            <div class="hg"><h4>System proxy <span>Default</span></h4><p>Covers browsers and apps that follow the Windows proxy settings, with no admin rights. Apps that ignore the proxy, UDP traffic (most games and voice chat) and Windows' own DNS lookups use your normal connection, and there's no kill switch.</p></div>
+            <div class="hg"><h4>Full Tunnel <span>Every app</span></h4><p>Required to cover all apps, UDP traffic and system-wide DNS. Everything goes through a virtual adapter, and a kill switch blocks anything outside the tunnel, IPv6 included. Needs administrator rights.</p></div>
+            <div class="hg"><h4>Instant <span>Cloudflare WARP</span></h4><p>Hides what you browse from the local network, but the network can still see that you're connecting to Cloudflare WARP, and a network that blocks WARP blocks Instant. Cloudflare carries your traffic once it leaves the tunnel; see <a href="https://www.cloudflare.com/application/privacypolicy/" rel="noopener">its WARP privacy policy</a>.</p></div>
+            <div class="hg"><h4>Own server <span>VLESS + REALITY</span></h4><p>Disguises your traffic as an ordinary HTTPS connection to a well-known website, so it blends in on strict networks where VPNs stand out. The exit is your own cloud VM, so no VPN provider carries your traffic.</p></div>
+          </div>
+          <p class="fine">No VPN makes you anonymous: sites you sign in to still know it's you. Veil has no account, no ads and no analytics of its own.</p>
         </div>
       </div>
     </div>
@@ -328,7 +335,7 @@
             <h2>Get Veil for Windows.</h2>
             <p>Free. No account, no installer: one self-contained file. Pick the build for your PC. If you're not sure, it's almost certainly x64.</p>
           </div>
-          <span class="ver">Version <b data-ver>1.7.0</b> · <a href="https://github.com/froodyofficial-maker/Veil/blob/downloads/RELEASE_NOTES.md" rel="noopener" style="text-decoration:underline;text-underline-offset:3px">release notes</a></span>
+          <span class="ver">Version <b data-ver>1.8.0</b> · <a href="https://github.com/froodyofficial-maker/Veil/blob/downloads/RELEASE_NOTES.md" rel="noopener" style="text-decoration:underline;text-underline-offset:3px">release notes</a></span>
         </div>
 
         <div class="dl-cards">
@@ -345,7 +352,6 @@
             <div class="dl-card-top">
               <span class="icon-chip"><svg><use href="#i-chip"/></svg></span>
               <div><h3>Windows ARM64</h3><p>Snapdragon · Surface Pro X · Copilot+ PCs</p></div>
-              <span class="rec-tag">Recommended</span>
             </div>
             <a class="btn lg" href="https://github.com/froodyofficial-maker/Veil/raw/downloads/Veil-ARM64.exe" data-file="arm64"><svg class="dl-arrow"><use href="#i-download"/></svg>Veil-ARM64.exe <span class="meta" data-size="arm64">· 33.8 MB</span></a>
             <div class="hash"><small>SHA-256</small><code data-sha="arm64">f30ba3df09f40d34786f5833107a205621f2d945e03abcccae926f83289b257c</code><button class="copy" data-copy="arm64">Copy</button></div>
@@ -355,7 +361,7 @@
         <div class="tip" role="note">
           <svg><use href="#i-wifi"/></svg>
           <div>
-            <b>Setting up on school, office or dorm Wi-Fi?</b> Open Veil once at home or on a mobile hotspot first. It activates your PC in a few seconds, and after that it works on any network.
+            <b>Setting up on shared or public Wi-Fi?</b> Open Veil once at home or on a mobile hotspot first. It activates your PC in a few seconds, and after that it works on any network.
             <details>
               <summary>Why?</summary>
               <p>Each PC activates once with Cloudflare. When dozens of devices behind the same public IP do that at the same moment, Cloudflare may briefly rate-limit new activations. Veil retries automatically with a randomised delay, but activating ahead of time skips the wait entirely.</p>
@@ -374,7 +380,7 @@
           </div>
           <div>
             <h4><svg><use href="#i-windows"/></svg>Requirements</h4>
-            Windows 10 or 11 (64-bit). Uses the Microsoft Edge WebView2 runtime that ships with Windows. Prefer a zip? <a href="https://github.com/froodyofficial-maker/Veil/raw/downloads/Veil-1.7.0-windows.zip" rel="noopener" data-zip>Everything in one archive</a>.
+            Windows 10 or 11 (64-bit). Uses the Microsoft Edge WebView2 runtime that ships with Windows. Prefer a zip? <a href="https://github.com/froodyofficial-maker/Veil/raw/downloads/Veil-1.8.0-windows.zip" rel="noopener" data-zip>Everything in one archive</a>.
           </div>
         </div>
       </div>
@@ -408,11 +414,16 @@
         <details class="qa rv"><summary>Why does Full Tunnel need administrator rights?<span class="pm"></span></summary><div class="ans"><div>
           <p>Full Tunnel adds a virtual network adapter and firewall rules, and Windows only lets administrators do that. Veil offers to restart elevated the first time you pick it. The default System proxy mode needs no admin rights at all.</p>
         </div></div></details>
+        <details class="qa rv"><summary>What happens if the connection drops?<span class="pm"></span></summary><div class="ans"><div>
+          <p>In <b>Full Tunnel</b>, the kill switch keeps everything blocked until the tunnel is back (Veil reconnects by itself) or you disconnect. Nothing falls back to your normal connection. Disconnecting or quitting removes the rules, and Windows removes them by itself if Veil ever crashes.</p>
+          <p>In <b>System proxy</b> mode there's no kill switch: if Veil stops, browsers return to your normal connection. Use Full Tunnel when that matters.</p>
+        </div></div></details>
         <details class="qa rv"><summary>Will it make my games faster?<span class="pm"></span></summary><div class="ans"><div>
           <p>Veil isn't a ping booster. Full Tunnel lets games and voice chat go through the VPN (they use UDP, which proxies can't carry), and your latency then depends on the route to the nearest Cloudflare edge. On many connections that's close to your normal ping.</p>
         </div></div></details>
         <details class="qa rv"><summary>What does Veil connect to?<span class="pm"></span></summary><div class="ans"><div>
-          <p>Cloudflare, to activate your PC, carry the tunnel and verify that WARP is on. While you're connected, a few small requests show your exit IP and latency in the app: ipify, icanhazip or Amazon's checkip for the IP, and Google's <code>generate_204</code> for latency. Nothing else: no analytics, no telemetry, no update pings.</p>
+          <p>Cloudflare, to activate your PC and carry the tunnel. While you're connected, a few small requests show your exit IP and latency in the app (ipify, icanhazip or Amazon's checkip for the IP, Google's <code>generate_204</code> for latency) and confirm that WARP is on. They only ever travel through the tunnel, and are skipped if it isn't up.</p>
+          <p>With <b>Show descriptions and details</b> on, Veil also asks ipify once, at connect time, for your real IP so it can show which address is hidden. Nothing else: no analytics, no telemetry, no update pings.</p>
         </div></div></details>
         <details class="qa rv"><summary>Is there a Mac, Android or iPhone version?<span class="pm"></span></summary><div class="ans"><div>
           <p>Not yet. Veil is Windows-only for now. If you run your own server through Veil, it gives you a QR code that works with Xray-compatible apps on your phone.</p>

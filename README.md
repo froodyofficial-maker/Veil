@@ -1,7 +1,7 @@
 # Veil
 
-**A free, one-click VPN for Windows.** Press one button and your connection is encrypted through Cloudflare's
-global network. No account, no setup, no servers to pick.
+**A free, one-click VPN for Windows.** Press one button and your browsing is encrypted through Cloudflare's
+global network; switch on Full Tunnel to cover every app. No account, no setup, no servers to pick.
 
 **[Download Veil](https://froodyofficial-maker.github.io/Veil/#download)** · [All downloads & checksums](https://github.com/froodyofficial-maker/Veil/tree/downloads)
 
@@ -13,13 +13,15 @@ global network. No account, no setup, no servers to pick.
 Windows 10 or 11. Veil isn't code-signed yet, so SmartScreen may warn on first launch: **More info → Run anyway**.
 Check the file with `Get-FileHash .\Veil.exe` against [`SHA256SUMS.txt`](https://github.com/froodyofficial-maker/Veil/blob/downloads/SHA256SUMS.txt).
 
-> **Tip for shared Wi-Fi (school, office, dorm):** open Veil once at home or on a mobile hotspot first. Each PC
+> **Tip for shared or public Wi-Fi:** open Veil once at home or on a mobile hotspot first. Each PC
 > activates once; after that it works on any network.
 
 ## Highlights
 
 - **Instant:** zero-config Cloudflare WARP over MASQUE (HTTP/3, QUIC), with an HTTP/2 fallback raced in parallel.
-- **Full Tunnel (Games / UDP):** routes every app through Veil, with DNS leak protection via Windows Filtering Platform.
+- **System proxy (default):** covers browsers and proxy-aware apps, no admin rights needed.
+- **Full Tunnel (Games / UDP):** routes every app, UDP and system-wide DNS through Veil, with a kill switch (Windows
+  Filtering Platform) that blocks anything outside the tunnel, IPv6 included.
 - **Runs in the background:** close the window and you stay protected, with a tray icon.
 - **Verified:** checks with Cloudflare that your traffic really arrives over WARP, and that your real IP is hidden.
 - **Your own server (optional):** deploys and manages a private VLESS + REALITY server over SSH.

@@ -11,10 +11,10 @@ const finePointer = matchMedia("(pointer: fine)").matches;
 // ---------------------------------------------------------------------------
 const REPO = "froodyofficial-maker/Veil";
 const REL = {
-  version: "1.7.0",
+  version: "1.8.0",
   files: {
-    x64: { name: "Veil.exe", size: 38786560, sha: "e4f995cd1ea10b9e57c4dc386bd9835fbfeb2438c38264954ef04276967bd7a1" },
-    arm64: { name: "Veil-ARM64.exe", size: 35462144, sha: "f30ba3df09f40d34786f5833107a205621f2d945e03abcccae926f83289b257c" },
+    x64: { name: "Veil.exe", size: 38857216, sha: "30c281bfe7727dcf3b1eed73f605dd12891ef6a39d9a29f3659fd5590b1cb31f" },
+    arm64: { name: "Veil-ARM64.exe", size: 35526656, sha: "94e4bf61571ee71307fc52bd1c0c545a78e08d1a97da81b192a8cd9f4da05f8c" },
   },
 };
 // Downloads are served from the repo's "downloads" branch, which holds only the
@@ -288,7 +288,7 @@ new IntersectionObserver(([e]) => {
 // ---------------------------------------------------------------------------
 const CAPTIONS = [
   "Connected, with the route to the nearest Cloudflare edge drawn live on the globe.",
-  "Full Tunnel: every app, including games and voice chat, with DNS leak protection on.",
+  "Full Tunnel: every app, including games and voice chat, with the kill switch on.",
   "Connecting: HTTP/3 and HTTP/2 race in parallel, and the first to verify wins.",
   "Settings: essentials by default, with details one switch away.",
   "Your own server: deploy VLESS + REALITY to a cloud VM over SSH, step by step.",
@@ -374,7 +374,18 @@ function recommend(a, detected = false) {
   $$(".dl-card").forEach((c) => {
     const rec = c.dataset.arch === a;
     c.classList.toggle("rec", rec);
-    $(".rec-tag", c).textContent = detected ? "Your PC" : "Recommended";
+    // Only the highlighted card carries a tag: "Recommended" (x64, the default)
+    // or "Your PC" when the browser tells us the architecture.
+    let tag = $(".rec-tag", c);
+    if (rec && !tag) {
+      tag = document.createElement("span");
+      tag.className = "rec-tag";
+      $(".dl-card-top", c).append(tag);
+    }
+    if (tag) {
+      tag.hidden = !rec;
+      tag.textContent = detected ? "Your PC" : "Recommended";
+    }
     $(".btn", c).classList.toggle("primary", rec);
   });
   const f = REL.files[a];
