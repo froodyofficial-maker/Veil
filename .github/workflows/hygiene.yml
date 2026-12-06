@@ -1,0 +1,11 @@
+name: Hygiene
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: No binaries, configs, keys or tokens in the repository
+        run: ./scripts/check-clean.sh

@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Veil — Free one-click VPN for Windows</title>
+  <meta name="description" content="Veil is a free VPN for Windows. One click connects you through Cloudflare's global network: no account, no setup. Full Tunnel for games, DNS leak protection, and your own private server if you want one.">
+  <meta name="theme-color" content="#06070b">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Veil — Free one-click VPN for Windows">
+  <meta property="og:description" content="One click. No account. Encrypted through Cloudflare's global network, with Full Tunnel for games and DNS leak protection.">
+  <meta property="og:image" content="https://froodyofficial-maker.github.io/Veil/assets/img/og.jpg">
+  <link rel="canonical" href="https://froodyofficial-maker.github.io/Veil/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/site.css">
+  <script type="module" src="assets/js/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- icon sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#38c8e8"/><stop offset=".55" stop-color="#7c8cf8"/><stop offset="1" stop-color="#b574f5"/></linearGradient>
+  </defs>
+  <symbol id="logo" viewBox="0 0 32 32"><path d="M16 2.5 27 7v8.2c0 7-4.6 12.2-11 14.3C9.6 27.4 5 22.2 5 15.2V7z" fill="url(#lg)"/><path d="M10.5 11.5 16 22l5.5-10.5" fill="none" stroke="#0b0d12" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 2.5 4.5 13.5H11l-1 8 8.5-11H12z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 19.5 6v5.6c0 4.6-3.1 8.1-7.5 9.4-4.4-1.3-7.5-4.8-7.5-9.4V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></g></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.4 2.4 3.5 5.2 3.5 8.5s-1.1 6.1-3.5 8.5c-2.4-2.4-3.5-5.2-3.5-8.5S9.6 5.9 12 3.5z"/></g></symbol>
+    <symbol id="i-game" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 7.5h9a4.5 4.5 0 0 1 4.4 5.4l-.8 3.9a2.2 2.2 0 0 1-3.9.9L14.5 15h-5l-1.7 2.7a2.2 2.2 0 0 1-3.9-.9l-.8-3.9a4.5 4.5 0 0 1 4.4-5.4z"/><path d="M8 10.5v3M6.5 12h3M15.5 11h.01M17.5 13h.01"/></g></symbol>
+    <symbol id="i-server" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4" width="17" height="6.5" rx="2"/><rect x="3.5" y="13.5" width="17" height="6.5" rx="2"/><path d="M7.5 7.25h.01M7.5 16.75h.01"/></g></symbol>
+    <symbol id="i-tray" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="12" rx="2.5"/><path d="M8 21h8M12 17v4"/></g></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></g></symbol>
+    <symbol id="i-dns" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M6 6l12 12"/></g></symbol>
+    <symbol id="i-key" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="m11 12 8.5-8.5M16 7l2.5 2.5M14 9l2 2"/></g></symbol>
+    <symbol id="i-chip" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9.5 3v3M14.5 3v3M9.5 18v3M14.5 18v3M3 9.5h3M3 14.5h3M18 9.5h3M18 14.5h3"/></g></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></g></symbol>
+    <symbol id="i-undo" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></g></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5 12 4l8 6.5V20H4z"/><path d="M10 20v-5h4v5"/></g></symbol>
+    <symbol id="i-gauge" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 17a8.5 8.5 0 1 1 15 0"/><path d="m12 13 4-4"/></g></symbol>
+    <symbol id="i-route" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.5"/></g></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14.6-4.5L4 8"/><path d="M4 4v4h4M4 13a8 8 0 0 0 14.6 4.5L20 16"/><path d="M20 20v-4h-4"/></g></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></g></symbol>
+    <symbol id="i-activity" viewBox="0 0 24 24"><path d="M3 12h4l3 7 4-14 3 7h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10.5l5 5 5-5"/><path d="M5 20h14"/></g></symbol>
+    <symbol id="i-power" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v8"/><path d="M6.6 6.6a7.5 7.5 0 1 0 10.8 0"/></g></symbol>
+    <symbol id="i-wifi" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 9a14 14 0 0 1 19 0M5.5 12.5a9.5 9.5 0 0 1 13 0M8.6 16a5 5 0 0 1 6.8 0"/><path d="M12 19.5h.01"/></g></symbol>
+    <symbol id="i-windows" viewBox="0 0 24 24"><path d="M3 5.4 10.4 4.4v7H3zM11.6 4.2 21 3v8.4h-9.4zM3 12.6h7.4v7L3 18.6zM11.6 12.6H21V21l-9.4-1.3z" fill="currentColor"/></symbol>
+    <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.4 1.1 2.9.8.1-.6.4-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.5 9.5 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></symbol>
+  </g>
+</svg>
+
+<div class="ambient" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span></div>
+<div class="grain" aria-hidden="true"></div>
+<div class="progress" aria-hidden="true"></div>
+
+<header class="nav" id="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top" aria-label="Veil home"><svg><use href="#logo"/></svg>Veil</a>
+    <nav class="nav-links" id="nav-links" aria-label="Main">
+      <a href="#speed">Speed</a>
+      <a href="#features">Features</a>
+      <a href="#security">Security</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn sm ghost" href="https://github.com/froodyofficial-maker/Veil" rel="noopener"><svg><use href="#i-github"/></svg>GitHub</a>
+      <a class="btn sm primary" href="#download">Download</a>
+      <button class="menu-btn" id="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="nav-links"><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <!-- ============================ HERO ============================ -->
+  <section class="hero" id="top">
+    <div class="gridlines" aria-hidden="true"></div>
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <span class="pill rv"><b>NEW</b><span>Version <span data-ver>1.7.0</span> · activates each PC on its own</span></span>
+        <h1 class="rv" style="--i:1"><span class="ln">Private internet.</span><span class="ln grad-text">One click away.</span></h1>
+        <p class="lede rv" style="--i:2">Veil is a <b>free VPN for Windows</b>. Press one button and your connection is encrypted through Cloudflare's global network. No account, no setup, no servers to pick.</p>
+        <div class="hero-cta rv" style="--i:3">
+          <a class="btn lg primary magnetic" id="hero-dl" href="https://github.com/froodyofficial-maker/Veil/releases/latest/download/Veil.exe" data-dl>
+            <svg class="dl-arrow"><use href="#i-windows"/></svg>
+            <span data-dl-label>Download for Windows</span><span class="meta" data-dl-meta>· 37 MB</span>
+          </a>
+          <a class="btn lg ghost" href="#speed">See how fast</a>
+        </div>
+        <p class="hero-note rv" style="--i:4">Windows 10 &amp; 11 · x64 and ARM64 · <a href="#download">all downloads &amp; checksums</a></p>
+        <ul class="checks rv" style="--i:5">
+          <li><svg><use href="#i-check"/></svg>Free</li>
+          <li><svg><use href="#i-check"/></svg>No account or sign-up</li>
+          <li><svg><use href="#i-check"/></svg>No ads, no trackers</li>
+        </ul>
+      </div>
+
+      <div class="stage rv-scale off" id="stage">
+        <div class="halo" aria-hidden="true"></div>
+        <canvas id="globe" aria-hidden="true"></canvas>
+        <button class="power" id="power" aria-label="Try the connect animation"><svg><use href="#i-power"/></svg></button>
+        <div class="float f-status" aria-live="polite">
+          <span class="dot" id="f-dot"></span>
+          <div><small>Status</small><strong class="swap" id="f-status">Not connected</strong></div>
+        </div>
+        <div class="float f-exit">
+          <span class="ic"><svg style="color:#c7b5ff"><use href="#i-route"/></svg></span>
+          <div><small>Route</small><strong class="swap" id="f-route">You → nearest edge</strong></div>
+        </div>
+        <div class="float f-proto">
+          <span class="ic"><svg style="color:var(--cyan)"><use href="#i-zap"/></svg></span>
+          <div><small>Transport</small><strong class="swap" id="f-proto">MASQUE · HTTP/3</strong></div>
+        </div>
+      </div>
+    </div>
+    <span class="scroll-hint" aria-hidden="true"></span>
+  </section>
+
+  <div class="strip" aria-hidden="true">
+    <div class="marquee">
+      <span>Cloudflare WARP</span><span>MASQUE over HTTP/3</span><span>QUIC</span><span>TLS 1.3</span><span>HTTP/2 fallback</span><span>Full Tunnel · Games &amp; UDP</span><span>DNS leak protection</span><span>Windows Filtering Platform</span><span>Wintun</span><span>VLESS + REALITY</span><span>Native ARM64</span>
+      <span>Cloudflare WARP</span><span>MASQUE over HTTP/3</span><span>QUIC</span><span>TLS 1.3</span><span>HTTP/2 fallback</span><span>Full Tunnel · Games &amp; UDP</span><span>DNS leak protection</span><span>Windows Filtering Platform</span><span>Wintun</span><span>VLESS + REALITY</span><span>Native ARM64</span>
+    </div>
+  </div>
+
+  <!-- ============================ SPEED ============================ -->
+  <section class="sec" id="speed">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow rv">Speed</span>
+        <h2 class="rv" style="--i:1">Fast by design,<br>not by luck.</h2>
+        <p class="rv" style="--i:2">Most VPNs try one connection, wait for it to time out, then try another. Veil races both transports from the first millisecond and keeps whichever works first, so even networks that block UDP connect without a stall.</p>
+      </div>
+
+      <div class="stats">
+        <div class="card stat rv"><div class="v num"><span data-count="2">2</span></div><div class="l">transports raced at once: HTTP/3 and HTTP/2</div></div>
+        <div class="card stat rv" style="--i:1"><div class="v num">≤<span data-count="2">2</span><small>s</small></div><div class="l">longest Veil ever waits for UDP before using TCP</div></div>
+        <div class="card stat rv" style="--i:2"><div class="v num"><span data-count="300">300</span>+</div><div class="l">cities in Cloudflare's network, with the closest edge picked automatically</div></div>
+        <div class="card stat rv" style="--i:3"><div class="v num"><span data-count="1">1</span></div><div class="l">click to connect. Nothing to configure, ever</div></div>
+      </div>
+
+      <div class="speed-grid">
+        <div class="card race rv-scale" id="race">
+          <div class="race-head">
+            <div><h3>How Auto picks a transport</h3><p>Both start at 0 ms. Choose a network:</p></div>
+            <div class="seg" role="group" aria-label="Network type">
+              <span class="glider" aria-hidden="true"></span>
+              <button aria-pressed="true" data-net="open">Open network</button>
+              <button aria-pressed="false" data-net="blocked">UDP blocked</button>
+            </div>
+          </div>
+          <div class="lanes">
+            <div class="lane">
+              <div class="lane-top"><div><b>HTTP/3</b> <span>QUIC · UDP 443</span></div><span class="lane-st" id="st-h3">…</span></div>
+              <div class="track"><span class="fill" id="f-h3"></span><span class="fill grace" id="f-grace"></span></div>
+            </div>
+            <div class="lane">
+              <div class="lane-top"><div><b>HTTP/2</b> <span>TLS · TCP 443</span></div><span class="lane-st" id="st-h2">…</span></div>
+              <div class="track"><span class="fill h2" id="f-h2"></span></div>
+            </div>
+          </div>
+          <div class="axis" aria-hidden="true"><span style="left:0">0 s</span><span style="left:50%">1 s</span><span class="cap" style="left:100%">2 s cut-off</span></div>
+          <div class="race-result" id="race-result" aria-live="polite">Racing…</div>
+          <p class="race-foot">Illustration of Veil's connection logic. Real times depend on your network and distance to Cloudflare.</p>
+        </div>
+
+        <div class="speed-list">
+          <div class="card rv"><span class="icon-chip"><svg><use href="#i-zap"/></svg></span><div><h3>Raced, not retried</h3><p>HTTP/3 and HTTP/2 start together. HTTP/3 is preferred. If HTTP/2 is ready first, HTTP/3 gets a 250 ms grace window, then Veil moves on. The slower attempt is closed.</p></div></div>
+          <div class="card rv" style="--i:1"><span class="icon-chip"><svg><use href="#i-gauge"/></svg></span><div><h3>QUIC first</h3><p>MASQUE over HTTP/3 runs on QUIC, which sets up encryption and transport in one handshake, and doesn't stall every stream when one packet is lost.</p></div></div>
+          <div class="card rv" style="--i:2"><span class="icon-chip"><svg><use href="#i-globe"/></svg></span><div><h3>The nearest edge, automatically</h3><p>Your traffic exits at the closest Cloudflare data center, so pages load quickly. The globe shows you which one.</p></div></div>
+          <div class="card rv" style="--i:3"><span class="icon-chip"><svg><use href="#i-refresh"/></svg></span><div><h3>Instant reconnects</h3><p>Your PC is activated once. After that, every connect skips straight to the tunnel. Switching to Full Tunnel hands over the live session without reconnecting.</p></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ FEATURES ============================ -->
+  <section class="sec" id="features">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow rv">Features</span>
+        <h2 class="rv" style="--i:1">Everything you need.<br>Nothing you have to set up.</h2>
+        <p class="rv" style="--i:2">A single app, no installer. Open it, press the button, and it stays out of your way.</p>
+      </div>
+
+      <div class="bento">
+        <article class="card b-wide rv">
+          <span class="icon-chip"><svg><use href="#i-zap"/></svg></span>
+          <h3>Instant: zero-config Cloudflare WARP</h3>
+          <p>No server, IP address, login or key file. On first launch Veil activates your PC with its own identity. From then on it's one click to an encrypted MASQUE tunnel through Cloudflare.</p>
+          <div class="feature-visual"><img src="assets/img/connect.webp" alt="Veil connected through Cloudflare WARP, with the globe showing the route to Frankfurt and live speed tiles" width="1600" height="1067" loading="lazy" decoding="async"></div>
+        </article>
+        <article class="card b-2 rv" style="--i:1">
+          <span class="icon-chip g"><svg><use href="#i-game"/></svg></span>
+          <h3>Full Tunnel <span class="tag">Games · UDP</span></h3>
+          <p>Route the whole PC through Veil: every app, TCP and UDP, including games, voice chat and DNS. Your printer and local network stay reachable.</p>
+          <div class="modes">
+            <div class="mode"><b><svg><use href="#i-globe"/></svg>System proxy</b><p>Browsers and most apps. No admin rights.</p></div>
+            <div class="mode full"><b><svg><use href="#i-shield"/></svg>Full Tunnel</b><p>Everything, via a virtual adapter.</p></div>
+          </div>
+        </article>
+        <article class="card b-2 rv">
+          <span class="icon-chip"><svg><use href="#i-tray"/></svg></span>
+          <h3>Keeps running in the background</h3>
+          <p>Close the window and you stay protected. Veil lives next to the clock; the shield turns grey when you're not connected.</p>
+          <div class="mini-tray"><svg class="tray-ic"><use href="#logo"/></svg>Veil · Protected · Full Tunnel</div>
+        </article>
+        <article class="card b-2 rv" style="--i:1">
+          <span class="icon-chip g"><svg><use href="#i-eye"/></svg></span>
+          <h3>Verified, not assumed</h3>
+          <p>"Connected" isn't enough. Veil asks Cloudflare whether your traffic really arrives over WARP, and checks that your real IP is hidden.</p>
+          <div class="verify-line">cdn-cgi/trace → <em>warp=on</em> ✓</div>
+        </article>
+        <article class="card b-2 rv" style="--i:2">
+          <span class="icon-chip"><svg><use href="#i-activity"/></svg></span>
+          <h3>Live stats and a 3D globe</h3>
+          <p>Real-time download, upload and latency, plus a rotating Earth that draws your route to the Cloudflare edge, with traffic flowing along it.</p>
+        </article>
+        <article class="card b-3 rv">
+          <span class="icon-chip"><svg><use href="#i-server"/></svg></span>
+          <h3>Or bring your own server</h3>
+          <p>Prefer your own exit? Veil deploys a private VLESS + REALITY server to a cloud VM over SSH, manages it, and gives you a QR code for your phone. To the network you're on, it looks like ordinary HTTPS.</p>
+          <div class="feature-visual"><img src="assets/img/own-server.webp" alt="Veil's server setup wizard" width="1600" height="1067" loading="lazy" decoding="async"></div>
+        </article>
+        <article class="card b-3 rv" style="--i:1">
+          <span class="icon-chip"><svg><use href="#i-sliders"/></svg></span>
+          <h3>Calm by default</h3>
+          <p>Veil shows the essentials and nothing else. Want the details (transport, local proxy ports, your hidden IP)? One switch in Settings brings them back.</p>
+          <div class="feature-visual"><img src="assets/img/settings.webp" alt="Veil settings" width="1600" height="1067" loading="lazy" decoding="async"></div>
+        </article>
+        <article class="card b-3 rv">
+          <span class="icon-chip"><svg><use href="#i-chip"/></svg></span>
+          <h3>Native on Intel, AMD and ARM</h3>
+          <p>Separate builds for x64 and ARM64 (Snapdragon, Copilot+ PCs), with no emulation. Each is one self-contained file.</p>
+        </article>
+        <article class="card b-3 rv" style="--i:1">
+          <span class="icon-chip"><svg><use href="#i-wifi"/></svg></span>
+          <h3>Works on tough networks</h3>
+          <p>If UDP is blocked, Veil connects over HTTP/2 on TCP 443, the same port as every HTTPS site. On busy shared Wi-Fi, activation backs off and retries on its own.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ SHOWCASE ============================ -->
+  <section class="sec showcase" id="tour">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow rv">A closer look</span>
+        <h2 class="rv" style="--i:1">Beautiful when you look.<br>Invisible when you don't.</h2>
+      </div>
+      <div class="tabs" role="tablist" aria-label="App screens" id="tabs">
+        <button class="tab" role="tab" aria-selected="true" data-shot="0">Connected<span class="bar"></span></button>
+        <button class="tab" role="tab" aria-selected="false" data-shot="1">Full Tunnel<span class="bar"></span></button>
+        <button class="tab" role="tab" aria-selected="false" data-shot="2">Connecting<span class="bar"></span></button>
+        <button class="tab" role="tab" aria-selected="false" data-shot="3">Settings<span class="bar"></span></button>
+        <button class="tab" role="tab" aria-selected="false" data-shot="4">Your server<span class="bar"></span></button>
+      </div>
+      <div class="window rv-scale" id="window">
+        <div class="shots">
+          <img class="on" src="assets/img/connect.webp" alt="Connected through Cloudflare WARP" width="1600" height="1067" decoding="async">
+          <img src="assets/img/full-tunnel.webp" alt="Full Tunnel mode connected" width="1600" height="1067" loading="lazy" decoding="async">
+          <img src="assets/img/connecting.webp" alt="Connecting: racing HTTP/3 and HTTP/2" width="1600" height="1067" loading="lazy" decoding="async">
+          <img src="assets/img/settings.webp" alt="Settings" width="1600" height="1067" loading="lazy" decoding="async">
+          <img src="assets/img/own-server.webp" alt="Deploy your own server" width="1600" height="1067" loading="lazy" decoding="async">
+        </div>
+      </div>
+      <p class="caption" id="caption">Connected, with the route to the nearest Cloudflare edge drawn live on the globe.</p>
+    </div>
+  </section>
+
+  <!-- ============================ SECURITY ============================ -->
+  <section class="sec" id="security">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow rv">Security</span>
+        <h2 class="rv" style="--i:1">Private by default.<br>Careful where it counts.</h2>
+        <p class="rv" style="--i:2">A VPN is only as good as its edge cases. Here is exactly what Veil does to protect you, without vague marketing claims.</p>
+      </div>
+      <div class="sec-grid">
+        <div class="card rv"><span class="icon-chip"><svg><use href="#i-lock"/></svg></span><h3>Modern encryption</h3><p>Traffic is carried over MASQUE, an IETF standard for tunnelling, inside TLS 1.3 over QUIC (or HTTP/2) to Cloudflare's edge.</p></div>
+        <div class="card rv" style="--i:1"><span class="icon-chip g"><svg><use href="#i-dns"/></svg></span><h3>DNS leak protection</h3><p>In Full Tunnel, Windows Filtering Platform rules block DNS on every adapter except Veil's, so lookups can't slip out to your router or ISP. If the rules can't be added, Full Tunnel won't start.</p></div>
+        <div class="card rv" style="--i:2"><span class="icon-chip"><svg><use href="#i-key"/></svg></span><h3>Pinned server key</h3><p>Every connection checks that the endpoint proves the exact key from your PC's registration. Anything else is refused on both transports.</p></div>
+        <div class="card rv"><span class="icon-chip"><svg><use href="#i-home"/></svg></span><h3>One identity per PC</h3><p>Each PC creates its own key pair on first launch. It's stored only in your Windows profile and never in the download, so no two PCs ever share credentials.</p></div>
+        <div class="card rv" style="--i:1"><span class="icon-chip"><svg><use href="#i-shield"/></svg></span><h3>Hardened driver loading</h3><p>The Wintun adapter DLL (signed by WireGuard LLC) is embedded in Veil and loaded only from a folder that just SYSTEM and Administrators can write to, which blocks DLL planting.</p></div>
+        <div class="card rv" style="--i:2"><span class="icon-chip"><svg><use href="#i-undo"/></svg></span><h3>Your settings, put back</h3><p>Veil saves your proxy settings before changing them and restores them when you disconnect or quit, and on the next start after a crash or power cut. Firewall rules are removed by Windows automatically if Veil exits.</p></div>
+        <div class="card rv"><span class="icon-chip"><svg><use href="#i-lock"/></svg></span><h3>Secrets stay secret</h3><p>Server links are encrypted with Windows DPAPI, readable only by your account. SSH passwords live in memory only and are never written to disk.</p></div>
+        <div class="card rv" style="--i:1"><span class="icon-chip"><svg><use href="#i-eye"/></svg></span><h3>Local proxy, local only</h3><p>The built-in proxy listens on 127.0.0.1, so other devices on your network can't use it. Instant mode needs no driver and no admin rights.</p></div>
+        <div class="card rv" style="--i:2"><span class="icon-chip"><svg><use href="#i-check"/></svg></span><h3>Clean, checked releases</h3><p>Releases are built from an allowlist and scanned for configs, keys and tokens before they're published. Every file has a SHA-256 checksum you can verify.</p></div>
+      </div>
+      <div class="card honest rv">
+        <span class="icon-chip"><svg><use href="#i-globe"/></svg></span>
+        <div>
+          <h3>What a VPN can and can't do</h3>
+          <p>Veil hides your IP address from websites and encrypts everything between your PC and Cloudflare, so your Wi-Fi, school, office or ISP can't see what you're doing. Like any VPN provider, Cloudflare carries your traffic once it leaves the tunnel; see <a href="https://www.cloudflare.com/application/privacypolicy/" rel="noopener">Cloudflare's WARP privacy policy</a>. If you'd rather trust no one but yourself, use your own server. Veil has no account, no ads and no analytics of its own.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ HOW ============================ -->
+  <section class="sec" id="how">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow rv">Get started</span>
+        <h2 class="rv" style="--i:1">Protected in three steps.</h2>
+      </div>
+      <div class="steps">
+        <div class="card step rv"><span class="n">1</span><h3>Download</h3><p>One file, about 37 MB. No installer and nothing else to install.</p></div>
+        <div class="card step rv" style="--i:1"><span class="n">2</span><h3>Open it once</h3><p>Veil activates your PC in the background with its own private identity. This happens only once.</p></div>
+        <div class="card step rv" style="--i:2"><span class="n">3</span><h3>Press the button</h3><p>You're connected. Close the window and Veil keeps you protected from the tray.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ DOWNLOAD ============================ -->
+  <section class="sec download" id="download">
+    <div class="wrap">
+      <div class="dl-shell rv-scale">
+        <div class="gridlines" aria-hidden="true"></div>
+        <div class="dl-top">
+          <div>
+            <span class="eyebrow">Download</span>
+            <h2>Get Veil for Windows.</h2>
+            <p>Free. No account, no installer: one self-contained file. Pick the build for your PC. If you're not sure, it's almost certainly x64.</p>
+          </div>
+          <span class="ver">Version <b data-ver>1.7.0</b> · <a href="https://github.com/froodyofficial-maker/Veil/releases" rel="noopener" style="text-decoration:underline;text-underline-offset:3px">release notes</a></span>
+        </div>
+
+        <div class="dl-cards">
+          <div class="card dl-card rec" data-arch="x64">
+            <div class="dl-card-top">
+              <span class="icon-chip"><svg><use href="#i-windows"/></svg></span>
+              <div><h3>Windows x64</h3><p>Intel &amp; AMD · most laptops and desktops</p></div>
+              <span class="rec-tag">Recommended</span>
+            </div>
+            <a class="btn lg primary" href="https://github.com/froodyofficial-maker/Veil/releases/latest/download/Veil.exe" data-file="x64"><svg class="dl-arrow"><use href="#i-download"/></svg>Veil.exe <span class="meta" data-size="x64">· 37.0 MB</span></a>
+            <div class="hash"><small>SHA-256</small><code data-sha="x64">e4f995cd1ea10b9e57c4dc386bd9835fbfeb2438c38264954ef04276967bd7a1</code><button class="copy" data-copy="x64">Copy</button></div>
+          </div>
+          <div class="card dl-card" data-arch="arm64">
+            <div class="dl-card-top">
+              <span class="icon-chip"><svg><use href="#i-chip"/></svg></span>
+              <div><h3>Windows ARM64</h3><p>Snapdragon · Surface Pro X · Copilot+ PCs</p></div>
+              <span class="rec-tag">Recommended</span>
+            </div>
+            <a class="btn lg" href="https://github.com/froodyofficial-maker/Veil/releases/latest/download/Veil-ARM64.exe" data-file="arm64"><svg class="dl-arrow"><use href="#i-download"/></svg>Veil-ARM64.exe <span class="meta" data-size="arm64">· 33.8 MB</span></a>
+            <div class="hash"><small>SHA-256</small><code data-sha="arm64">f30ba3df09f40d34786f5833107a205621f2d945e03abcccae926f83289b257c</code><button class="copy" data-copy="arm64">Copy</button></div>
+          </div>
+        </div>
+
+        <div class="tip" role="note">
+          <svg><use href="#i-wifi"/></svg>
+          <div>
+            <b>Setting up on school, office or dorm Wi-Fi?</b> Open Veil once at home or on a mobile hotspot first. It activates your PC in a few seconds, and after that it works on any network.
+            <details>
+              <summary>Why?</summary>
+              <p>Each PC activates once with Cloudflare. When dozens of devices behind the same public IP do that at the same moment, Cloudflare may briefly rate-limit new activations. Veil retries automatically with a randomised delay, but activating ahead of time skips the wait entirely.</p>
+            </details>
+          </div>
+        </div>
+
+        <div class="dl-more">
+          <div>
+            <h4><svg><use href="#i-shield"/></svg>First launch</h4>
+            Veil isn't code-signed yet, so Windows SmartScreen may say <i>"Windows protected your PC"</i>. Click <b>More info → Run anyway</b>.
+          </div>
+          <div>
+            <h4><svg><use href="#i-check"/></svg>Verify your download</h4>
+            In PowerShell: <code>Get-FileHash .\Veil.exe</code>, then compare with the SHA-256 above or <a href="https://github.com/froodyofficial-maker/Veil/releases/latest/download/SHA256SUMS.txt" rel="noopener">SHA256SUMS.txt</a>.
+          </div>
+          <div>
+            <h4><svg><use href="#i-windows"/></svg>Requirements</h4>
+            Windows 10 or 11 (64-bit). Uses the Microsoft Edge WebView2 runtime that ships with Windows. Prefer a zip? <a href="https://github.com/froodyofficial-maker/Veil/releases/latest" rel="noopener" data-zip>Everything in one archive</a>.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ FAQ ============================ -->
+  <section class="sec" id="faq">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow rv">FAQ</span>
+        <h2 class="rv" style="--i:1">Questions, answered.</h2>
+      </div>
+      <div class="faq">
+        <details class="qa rv"><summary>Is Veil really free?<span class="pm"></span></summary><div class="ans"><div>
+          <p>Yes. The Instant profile uses Cloudflare's free WARP service, and Veil itself costs nothing: no subscription, no trial, no ads. If you choose to run your own server, you pay only your cloud provider, and several have free tiers.</p>
+        </div></div></details>
+        <details class="qa rv"><summary>Do I need an account?<span class="pm"></span></summary><div class="ans"><div>
+          <p>No. There's no sign-up, email or password. On first launch Veil creates an anonymous identity for your PC with Cloudflare and stores it in your Windows profile.</p>
+        </div></div></details>
+        <details class="qa rv"><summary>Can lots of people use it on the same Wi-Fi?<span class="pm"></span></summary><div class="ans"><div>
+          <p>Yes. Every PC gets its own identity, so there's nothing to share or clash. The only crowded moment is <b>activation</b>: if many PCs behind one public IP activate at the same time, Cloudflare may briefly rate-limit them. Veil handles that by itself. It retries with a randomised, growing delay, shows you a countdown, and resumes a half-finished activation rather than starting over.</p>
+          <p>To skip it entirely, open Veil once at home or on a mobile hotspot before using it on the shared network. Activation is one-time per PC.</p>
+        </div></div></details>
+        <details class="qa rv"><summary>Is Veil made by Cloudflare?<span class="pm"></span></summary><div class="ans"><div>
+          <p>No. Veil is an independent app. Its Instant profile connects to Cloudflare WARP using the open-source <a href="https://github.com/Diniboy1123/usque" rel="noopener">usque</a> engine. Using it means accepting <a href="https://www.cloudflare.com/application/terms/" rel="noopener">Cloudflare's WARP terms</a>.</p>
+        </div></div></details>
+        <details class="qa rv"><summary>Why does Windows warn me when I open it?<span class="pm"></span></summary><div class="ans"><div>
+          <p>Veil isn't code-signed yet, and SmartScreen warns about apps it hasn't seen often. Click <b>More info → Run anyway</b>. You can confirm the file is genuine by checking its SHA-256 against the value on this page.</p>
+        </div></div></details>
+        <details class="qa rv"><summary>Why does Full Tunnel need administrator rights?<span class="pm"></span></summary><div class="ans"><div>
+          <p>Full Tunnel adds a virtual network adapter and firewall rules, and Windows only lets administrators do that. Veil offers to restart elevated the first time you pick it. The default System proxy mode needs no admin rights at all.</p>
+        </div></div></details>
+        <details class="qa rv"><summary>Will it make my games faster?<span class="pm"></span></summary><div class="ans"><div>
+          <p>Veil isn't a ping booster. Full Tunnel lets games and voice chat go through the VPN (they use UDP, which proxies can't carry), and your latency then depends on the route to the nearest Cloudflare edge. On many connections that's close to your normal ping.</p>
+        </div></div></details>
+        <details class="qa rv"><summary>What does Veil connect to?<span class="pm"></span></summary><div class="ans"><div>
+          <p>Cloudflare, to activate your PC, carry the tunnel and verify that WARP is on. While you're connected, a few small requests show your exit IP and latency in the app: ipify, icanhazip or Amazon's checkip for the IP, and Google's <code>generate_204</code> for latency. Nothing else: no analytics, no telemetry, no update pings.</p>
+        </div></div></details>
+        <details class="qa rv"><summary>Is there a Mac, Android or iPhone version?<span class="pm"></span></summary><div class="ans"><div>
+          <p>Not yet. Veil is Windows-only for now. If you run your own server through Veil, it gives you a QR code that works with Xray-compatible apps on your phone.</p>
+        </div></div></details>
+        <details class="qa rv"><summary>How do I reset or uninstall it?<span class="pm"></span></summary><div class="ans"><div>
+          <p>Quit Veil from the tray and delete the exe. To remove its data too, delete <code>%APPDATA%\Veil</code> and <code>%LOCALAPPDATA%\Veil</code>. Settings also has a button to reset your PC's WARP identity.</p>
+        </div></div></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ FINAL ============================ -->
+  <section class="final">
+    <div class="wrap">
+      <div class="orb rv-scale" aria-hidden="true"></div>
+      <h2 class="rv">Ready when you are.</h2>
+      <p class="rv" style="--i:1">One file. One click. Private.</p>
+      <a class="btn lg primary magnetic rv" style="--i:2" href="https://github.com/froodyofficial-maker/Veil/releases/latest/download/Veil.exe" data-dl><svg class="dl-arrow"><use href="#i-download"/></svg><span data-dl-label>Download Veil for Windows</span><span class="meta" data-dl-meta>· 37 MB</span></a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a class="brand" href="#top"><svg><use href="#logo"/></svg>Veil</a>
+        <p>A free, private, one-click VPN for Windows.</p>
+      </div>
+      <div>
+        <h4>Product</h4>
+        <ul><li><a href="#speed">Speed</a></li><li><a href="#features">Features</a></li><li><a href="#security">Security</a></li><li><a href="#download">Download</a></li></ul>
+      </div>
+      <div>
+        <h4>Resources</h4>
+        <ul><li><a href="https://github.com/froodyofficial-maker/Veil/releases" rel="noopener">Releases &amp; checksums</a></li><li><a href="https://github.com/froodyofficial-maker/Veil" rel="noopener">GitHub</a></li><li><a href="https://www.cloudflare.com/application/terms/" rel="noopener">Cloudflare WARP terms</a></li></ul>
+      </div>
+    </div>
+    <div class="legal">
+      Veil is an independent project and is not affiliated with, endorsed by or sponsored by Cloudflare, Inc. Cloudflare and WARP are trademarks of Cloudflare, Inc.
+      Veil includes usque (MIT), Xray-core (MPL-2.0), Wintun (© WireGuard LLC, prebuilt-binaries licence) and firewall code from WireGuard for Windows (MIT). Globe land data from Natural Earth (public domain). Inter typeface (SIL OFL 1.1).
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status"></div>
+</body>
+</html>

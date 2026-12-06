@@ -1,0 +1,28 @@
+# This repository is the Veil website. Binaries are published as GitHub
+# Release assets (built by the app's release.sh), never committed here.
+*.exe
+*.zip
+*.dll
+# Personal or test configuration, keys and tokens must never be committed.
+*.conf
+*.toml
+*.ini
+*.key
+*.pem
+*.p12
+*.pfx
+*.ovpn
+.env
+.env.*
+config.json
+pending.json
+state.json
+known_hosts
+id_rsa*
+id_ed25519*
+# Editor / OS noise
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+node_modules/
