@@ -3,15 +3,15 @@
 **A free, one-click VPN for Windows.** Press one button and your connection is encrypted through Cloudflare's
 global network. No account, no setup, no servers to pick.
 
-**[Download Veil](https://froodyofficial-maker.github.io/Veil/#download)** · [Latest release](https://github.com/froodyofficial-maker/Veil/releases/latest)
+**[Download Veil](https://froodyofficial-maker.github.io/Veil/#download)** · [All downloads & checksums](https://github.com/froodyofficial-maker/Veil/tree/downloads)
 
 | Build | For |
 |---|---|
-| [`Veil.exe`](https://github.com/froodyofficial-maker/Veil/releases/latest/download/Veil.exe) | Intel / AMD (most PCs) |
-| [`Veil-ARM64.exe`](https://github.com/froodyofficial-maker/Veil/releases/latest/download/Veil-ARM64.exe) | Snapdragon / ARM (Surface Pro X, Copilot+ PCs) |
+| [`Veil.exe`](https://github.com/froodyofficial-maker/Veil/raw/downloads/Veil.exe) | Intel / AMD (most PCs) |
+| [`Veil-ARM64.exe`](https://github.com/froodyofficial-maker/Veil/raw/downloads/Veil-ARM64.exe) | Snapdragon / ARM (Surface Pro X, Copilot+ PCs) |
 
 Windows 10 or 11. Veil isn't code-signed yet, so SmartScreen may warn on first launch: **More info → Run anyway**.
-Check the file with `Get-FileHash .\Veil.exe` against `SHA256SUMS.txt` in the release.
+Check the file with `Get-FileHash .\Veil.exe` against [`SHA256SUMS.txt`](https://github.com/froodyofficial-maker/Veil/blob/downloads/SHA256SUMS.txt).
 
 > **Tip for shared Wi-Fi (school, office, dorm):** open Veil once at home or on a mobile hotspot first. Each PC
 > activates once; after that it works on any network.
@@ -27,7 +27,7 @@ Check the file with `Get-FileHash .\Veil.exe` against `SHA256SUMS.txt` in the re
 
 ## This repository
 
-This repository holds the website (served by GitHub Pages from `main`) and the release downloads (GitHub Releases).
+This repository holds the website (`main`, served by GitHub Pages) and the downloads (`downloads` branch).
 
 ```
 index.html            the site
@@ -36,8 +36,9 @@ assets/fonts          Inter (SIL OFL 1.1)
 scripts/check-clean.sh  CI hygiene check: no binaries, configs, keys or tokens in git
 ```
 
-Binaries are never committed. Each release is built and packaged by the app's `release.sh` from an explicit
-allowlist, and scanned for configs, keys and tokens before upload.
+Binaries are never committed to `main`. The `downloads` branch is a single orphan commit that contains exactly
+the output of the app's `release.sh` (packaged from an explicit allowlist and scanned for configs, keys and
+tokens). It is replaced, not appended to, for each release, so the repository doesn't grow with old binaries.
 
 ---
 

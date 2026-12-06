@@ -7,8 +7,7 @@ const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const finePointer = matchMedia("(pointer: fine)").matches;
 
 // ---------------------------------------------------------------------------
-// Release info (kept in sync by hand for the current release; the GitHub API
-// refreshes version and sizes when a newer release is published).
+// Release info: update with each release (values from release.sh's SHA256SUMS.txt).
 // ---------------------------------------------------------------------------
 const REPO = "froodyofficial-maker/Veil";
 const REL = {
@@ -18,7 +17,9 @@ const REL = {
     arm64: { name: "Veil-ARM64.exe", size: 35462144, sha: "f30ba3df09f40d34786f5833107a205621f2d945e03abcccae926f83289b257c" },
   },
 };
-const dlURL = (name) => `https://github.com/${REPO}/releases/latest/download/${name}`;
+// Downloads are served from the repo's "downloads" branch, which holds only the
+// packaged output of the app's release.sh (allowlisted and scanned).
+const dlURL = (name) => `https://github.com/${REPO}/raw/downloads/${name}`;
 const mb = (n) => (n / 1048576).toFixed(1) + " MB";
 
 // ---------------------------------------------------------------------------
@@ -402,24 +403,6 @@ $$("[data-copy]").forEach((b) => b.addEventListener("click", async () => {
 }));
 
 // Downloading starts in place; let people know where it went.
-$$("a[href*='/releases/'][href$='.exe']").forEach((a) => a.addEventListener("click", () => {
+$$("a[href*='/raw/downloads/'][href$='.exe']").forEach((a) => a.addEventListener("click", () => {
   toast("Downloading Veil… open it once on a home network or hotspot to activate.");
 }));
-
-// Newer release published since this page was written? Show its version and sizes.
-fetch(`https://api.github.com/repos/${REPO}/releases/latest`, { headers: { Accept: "application/vnd.github+json" } })
-  .then((r) => (r.ok ? r.json() : null))
-  .then((rel) => {
-    if (!rel?.tag_name) return;
-    const v = rel.tag_name.replace(/^v/, "");
-    if (v === REL.version) return;
-    REL.version = v;
-    for (const f of Object.values(REL.files)) {
-      const a = rel.assets?.find((x) => x.name === f.name);
-      if (a) f.size = a.size;
-      f.sha = a?.digest?.startsWith("sha256:") ? a.digest.slice(7) : "";
-    }
-    applyRelease();
-    recommend(arch);
-  })
-  .catch(() => {});
