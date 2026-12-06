@@ -11,10 +11,10 @@ const finePointer = matchMedia("(pointer: fine)").matches;
 // ---------------------------------------------------------------------------
 const REPO = "froodyofficial-maker/Veil";
 const REL = {
-  version: "1.8.0",
+  version: "1.9.0",
   files: {
-    x64: { name: "Veil.exe", size: 38857216, sha: "30c281bfe7727dcf3b1eed73f605dd12891ef6a39d9a29f3659fd5590b1cb31f" },
-    arm64: { name: "Veil-ARM64.exe", size: 35526656, sha: "94e4bf61571ee71307fc52bd1c0c545a78e08d1a97da81b192a8cd9f4da05f8c" },
+    x64: { name: "Veil.exe", size: 38919168, sha: "3806f4a7b725ac44cce8c46092c4a02e6dd0fd8aed5488d1cd48493b7b6eff2f" },
+    arm64: { name: "Veil-ARM64.exe", size: 35584512, sha: "509aeb38b7b7dac0de7976df5e97b75dcc390e8ca84290b70e166800b0433a05" },
   },
 };
 // Downloads are served from the repo's "downloads" branch, which holds only the
@@ -290,7 +290,7 @@ const CAPTIONS = [
   "Connected, with the route to the nearest Cloudflare edge drawn live on the globe.",
   "Full Tunnel: every app, including games and voice chat, with the kill switch on.",
   "Connecting: HTTP/3 and HTTP/2 race in parallel, and the first to verify wins.",
-  "Settings: essentials by default, with details one switch away.",
+  "Settings: essentials by default, with split tunneling and details one switch away.",
   "Your own server: deploy VLESS + REALITY to a cloud VM over SSH, step by step.",
 ];
 const tabs = $$("#tabs .tab"), shots = $$("#window .shots img"), tabWrap = $("#tabs");
