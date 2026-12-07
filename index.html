@@ -81,7 +81,7 @@
     <div class="gridlines" aria-hidden="true"></div>
     <div class="wrap hero-grid">
       <div class="hero-copy">
-        <span class="pill rv"><b>NEW</b><span>Version <span data-ver>1.9.0</span> · split tunneling for chosen sites</span></span>
+        <span class="pill rv"><b>NEW</b><span>Version <span data-ver>1.10.0</span> · automatic port fallback</span></span>
         <h1 class="rv" style="--i:1"><span class="ln">Private internet.</span><span class="ln grad-text">One click away.</span></h1>
         <p class="lede rv" style="--i:2">Veil is a <b>free VPN for Windows</b>. Press one button and your browsing is encrypted through Cloudflare's global network; switch on Full Tunnel to cover every app. No account, no setup, no servers to pick.</p>
         <div class="hero-cta rv" style="--i:3">
@@ -122,8 +122,8 @@
 
   <div class="strip" aria-hidden="true">
     <div class="marquee">
-      <span>Cloudflare WARP</span><span>MASQUE over HTTP/3</span><span>QUIC</span><span>TLS 1.3</span><span>HTTP/2 fallback</span><span>Full Tunnel · Games &amp; UDP</span><span>Kill switch</span><span>Split tunneling</span><span>No DNS or IPv6 leaks</span><span>Windows Filtering Platform</span><span>Wintun</span><span>VLESS + REALITY</span><span>Native ARM64</span>
-      <span>Cloudflare WARP</span><span>MASQUE over HTTP/3</span><span>QUIC</span><span>TLS 1.3</span><span>HTTP/2 fallback</span><span>Full Tunnel · Games &amp; UDP</span><span>Kill switch</span><span>Split tunneling</span><span>No DNS or IPv6 leaks</span><span>Windows Filtering Platform</span><span>Wintun</span><span>VLESS + REALITY</span><span>Native ARM64</span>
+      <span>Cloudflare WARP</span><span>MASQUE over HTTP/3</span><span>QUIC</span><span>TLS 1.3</span><span>HTTP/2 fallback</span><span>Automatic port fallback</span><span>Full Tunnel · Games &amp; UDP</span><span>Kill switch</span><span>Split tunneling</span><span>No DNS or IPv6 leaks</span><span>Windows Filtering Platform</span><span>Wintun</span><span>VLESS + REALITY</span><span>Native ARM64</span>
+      <span>Cloudflare WARP</span><span>MASQUE over HTTP/3</span><span>QUIC</span><span>TLS 1.3</span><span>HTTP/2 fallback</span><span>Automatic port fallback</span><span>Full Tunnel · Games &amp; UDP</span><span>Kill switch</span><span>Split tunneling</span><span>No DNS or IPv6 leaks</span><span>Windows Filtering Platform</span><span>Wintun</span><span>VLESS + REALITY</span><span>Native ARM64</span>
     </div>
   </div>
 
@@ -240,7 +240,7 @@
         <article class="card b-3 rv" style="--i:1">
           <span class="icon-chip"><svg><use href="#i-wifi"/></svg></span>
           <h3>Works on tough networks</h3>
-          <p>If UDP is blocked, Veil connects over HTTP/2 on TCP 443, the same port as every HTTPS site. On busy shared Wi-Fi, activation backs off and retries on its own.</p>
+          <p>If UDP is blocked, Veil connects over HTTP/2 on TCP 443. If port 443 is blocked too, it checks Cloudflare's other ports and addresses by itself and remembers what worked. On busy shared Wi-Fi, activation backs off and retries on its own.</p>
         </article>
       </div>
     </div>
@@ -335,7 +335,7 @@
             <h2>Get Veil for Windows.</h2>
             <p>Free. No account, no installer: one self-contained file. Pick the build for your PC. If you're not sure, it's almost certainly x64.</p>
           </div>
-          <span class="ver">Version <b data-ver>1.9.0</b> · <a href="https://github.com/froodyofficial-maker/Veil/blob/downloads/RELEASE_NOTES.md" rel="noopener" style="text-decoration:underline;text-underline-offset:3px">release notes</a></span>
+          <span class="ver">Version <b data-ver>1.10.0</b> · <a href="https://github.com/froodyofficial-maker/Veil/blob/downloads/RELEASE_NOTES.md" rel="noopener" style="text-decoration:underline;text-underline-offset:3px">release notes</a></span>
         </div>
 
         <div class="dl-cards">
@@ -384,7 +384,7 @@
           </div>
           <div>
             <h4><svg><use href="#i-windows"/></svg>Requirements</h4>
-            Windows 10 or 11 (64-bit). Uses the Microsoft Edge WebView2 runtime that ships with Windows. Prefer a zip? <a href="https://github.com/froodyofficial-maker/Veil/raw/downloads/Veil-1.9.0-windows.zip" rel="noopener" data-zip>Everything in one archive</a>.
+            Windows 10 or 11 (64-bit). Uses the Microsoft Edge WebView2 runtime that ships with Windows. Prefer a zip? <a href="https://github.com/froodyofficial-maker/Veil/raw/downloads/Veil-1.10.0-windows.zip" rel="noopener" data-zip>Everything in one archive</a>.
           </div>
         </div>
       </div>
@@ -421,6 +421,10 @@
         <details class="qa rv"><summary>Can I send only some sites through Veil?<span class="pm"></span></summary><div class="ans"><div>
           <p>Yes. In Settings → <b>Split tunneling</b>, choose <b>Selected sites only</b>. Veil comes with a starter list (Discord, YouTube, Reddit, Instagram, TikTok, Spotify, Twitch, Steam, ChatGPT, Claude and the like) that you can edit, and a site covers its subdomains. Everything else uses your normal connection. Veil's own checks always go through the tunnel. This works in System proxy mode; Full Tunnel always covers the whole PC.</p>
         </div></div></details>
+        <details class="qa rv"><summary>What if a network blocks the usual port?<span class="pm"></span></summary><div class="ans"><div>
+          <p>Nothing to set up. If neither HTTP/3 nor HTTP/2 gets through on port 443 within a few seconds, Veil checks Cloudflare's other MASQUE ports (8443, 4443, 8095, 4500, 1701 and 500) on several Cloudflare addresses at once, shows its progress, and connects to the first that answers. The one that worked is tried first next time.</p>
+          <p>If nothing answers anywhere, the network is blocking Cloudflare WARP completely, and Veil says so. <b>My server</b> (your own VLESS + REALITY server) doesn't use Cloudflare and usually works there; Veil offers to switch with one click.</p>
+        </div></div></details>
         <details class="qa rv"><summary>What happens if the connection drops?<span class="pm"></span></summary><div class="ans"><div>
           <p>In <b>Full Tunnel</b>, the kill switch keeps everything blocked until the tunnel is back (Veil reconnects by itself) or you disconnect. Nothing falls back to your normal connection. Disconnecting or quitting removes the rules, and Windows removes them by itself if Veil ever crashes.</p>
           <p>In <b>System proxy</b> mode there's no kill switch: if Veil stops, browsers return to your normal connection. Use Full Tunnel when that matters.</p>
@@ -429,7 +433,7 @@
           <p>Veil isn't a ping booster. Full Tunnel lets games and voice chat go through the VPN (they use UDP, which proxies can't carry), and your latency then depends on the route to the nearest Cloudflare edge. On many connections that's close to your normal ping.</p>
         </div></div></details>
         <details class="qa rv"><summary>What does Veil connect to?<span class="pm"></span></summary><div class="ans"><div>
-          <p>Cloudflare, to activate your PC and carry the tunnel. While you're connected, a few small requests show your exit IP and latency in the app (ipify, icanhazip or Amazon's checkip for the IP, Google's <code>generate_204</code> for latency) and confirm that WARP is on. They only ever travel through the tunnel, and are skipped if it isn't up.</p>
+          <p>Cloudflare, to activate your PC and carry the tunnel. If the usual address and port don't answer, it also tries Cloudflare's other published WARP addresses and ports. While you're connected, a few small requests show your exit IP and latency in the app (ipify, icanhazip or Amazon's checkip for the IP, Google's <code>generate_204</code> for latency) and confirm that WARP is on. They only ever travel through the tunnel, and are skipped if it isn't up.</p>
           <p>With <b>Show descriptions and details</b> on, Veil also asks ipify once, at connect time, for your real IP so it can show which address is hidden. Nothing else: no analytics, no telemetry, no update pings.</p>
         </div></div></details>
         <details class="qa rv"><summary>Is there a Mac, Android or iPhone version?<span class="pm"></span></summary><div class="ans"><div>

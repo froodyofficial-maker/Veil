@@ -11,10 +11,10 @@ const finePointer = matchMedia("(pointer: fine)").matches;
 // ---------------------------------------------------------------------------
 const REPO = "froodyofficial-maker/Veil";
 const REL = {
-  version: "1.9.0",
+  version: "1.10.0",
   files: {
-    x64: { name: "Veil.exe", size: 38919168, sha: "3806f4a7b725ac44cce8c46092c4a02e6dd0fd8aed5488d1cd48493b7b6eff2f" },
-    arm64: { name: "Veil-ARM64.exe", size: 35584512, sha: "509aeb38b7b7dac0de7976df5e97b75dcc390e8ca84290b70e166800b0433a05" },
+    x64: { name: "Veil.exe", size: 39006720, sha: "8910856147fb11d3eb2ff9974816dfeb8a72a729227fc98dff10d7c7fdfa3218" },
+    arm64: { name: "Veil-ARM64.exe", size: 35663360, sha: "f86f0208d91bae3b5172f53324809d57809fb164dc84ae9c6242584dcc7697f1" },
   },
 };
 // Downloads are served from the repo's "downloads" branch, which holds only the
